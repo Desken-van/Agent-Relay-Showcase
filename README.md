@@ -50,10 +50,6 @@ The result is a record of observed trade-offs. On the shared fixture, all three 
 
 ## Workspace
 
-![Illustrated Agent Relay workspace showing a sample coding task and its review stages](demo.png)
-
-*Portfolio illustration with a fictional accessibility task. The layout shows where a developer checks the current step and the review before moving forward.*
-
 A coding session can produce working changes while leaving several questions open. Which part of the request did the assistant implement? Which checks ran against the change currently under review? Is there a finding that still needs a decision? Agent Relay gives those questions a place in the task record, so a long conversation is one source of evidence instead of the only way to understand progress.
 
 | Area | What it records | What the developer can decide |
@@ -74,10 +70,6 @@ The example starts with a small desktop accessibility issue. A developer opens S
 4. **Review independently.** The reviewer compares the candidate with the request and flags a case where the original trigger may no longer be available. The finding carries enough context for the implementer to revisit it.
 5. **Return with a revised candidate.** The next handoff explains how the missing trigger is handled. The developer can inspect which evidence belongs to this iteration and whether the finding was addressed.
 6. **Make the final decision.** Once the review and relevant checks are available, the developer chooses whether the current candidate is ready.
-
-![Illustrated handoff board with plan accepted, implementation revised, review resolved and developer decision pending](walkthrough.png)
-
-*Illustrated state of the same fictional task near the end of review. The decision is still with the developer.*
 
 ## What a handoff needs
 
@@ -110,4 +102,4 @@ A review applies to the candidate that was inspected. A later revision can chang
 
 ## Portfolio scope
 
-This public showcase contains the project overview and two illustrated views of a sample workflow. Application source and development history are private.
+This public showcase contains the benchmark results, project overview and a sample workflow. Application source and development history are private.
