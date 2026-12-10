@@ -2,7 +2,23 @@
 
 Agent Relay is a desktop workspace for coordinating software development across coding agents. The developer can assign implementation and review to Codex, Claude Code or a configured local model, then follow the task from the original request to the final decision. The workspace keeps the current step, handoff context and review outcome together across sessions.
 
-[Badge Engine 3way benchmark](#badge-engine-3way-benchmark) · [Workspace](#workspace) · [Walkthrough](#walkthrough-restore-keyboard-focus) · [Handoffs](#what-a-handoff-needs) · [Interrupted work](#interrupted-work-and-repeat-reviews)
+[Desktop screenshots](#desktop-screenshots) · [Badge Engine 3way benchmark](#badge-engine-3way-benchmark) · [Workspace](#workspace) · [Walkthrough](#walkthrough-restore-keyboard-focus) · [Handoffs](#what-a-handoff-needs) · [Interrupted work](#interrupted-work-and-repeat-reviews)
+
+## Desktop screenshots
+
+The full-window captures show the installed Agent Relay desktop build on Linux. The project and keyboard-focus task were created in an isolated demo workspace.
+
+### Run workspace
+
+The Run view shows the draft task, provider roles, planning and review stages, and the next action. Codex is assigned to planning and review, and Claude is assigned to implementation. The task is waiting for its specification.
+
+[![Agent Relay Run workspace with a draft keyboard-focus task and its workflow stages](screenshots/agent-relay-run-wayland.png)](screenshots/agent-relay-run-wayland.png)
+
+### Task setup
+
+The task form shows the request, reviewer and implementer selection, and maximum review rounds for the sample project.
+
+[![Agent Relay task form filled with an example accessibility change](screenshots/agent-relay-task-setup-wayland.png)](screenshots/agent-relay-task-setup-wayland.png)
 
 ## Badge Engine 3way benchmark
 
