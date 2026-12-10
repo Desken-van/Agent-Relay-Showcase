@@ -1,8 +1,52 @@
 # Agent Relay
 
-Agent Relay is a Windows desktop workspace for coordinating software development with Codex and Claude Code. The developer can follow a task from the original request to implementation, review and a final decision. The workspace keeps the current step, handoff context and review outcome together across sessions.
+Agent Relay is a desktop workspace for coordinating software development across coding agents. The developer can assign implementation and review to Codex, Claude Code or a configured local model, then follow the task from the original request to the final decision. The workspace keeps the current step, handoff context and review outcome together across sessions.
 
-[Workspace](#workspace) · [Walkthrough](#walkthrough-restore-keyboard-focus) · [Handoffs](#what-a-handoff-needs) · [Interrupted work](#interrupted-work-and-repeat-reviews)
+[Badge Engine 3way benchmark](#badge-engine-3way-benchmark) · [Workspace](#workspace) · [Walkthrough](#walkthrough-restore-keyboard-focus) · [Handoffs](#what-a-handoff-needs) · [Interrupted work](#interrupted-work-and-repeat-reviews)
+
+## Badge Engine 3way benchmark
+
+The three-way benchmark compared **Codex + Claude**, **Claude + Claude** and **Claude + local Strata** on software implementation and review. The order below is **reviewer + implementer**. Results are from completed development runs summarized on December 2, 2026. The benchmark recorded elapsed time, hidden acceptance checks, mutation-test results and provider usage.
+
+### Same task, three completed runs
+
+Each configuration ran the same Node.js log-processing task against a 461-file fixture. The same 28 hidden cases and 40 source mutations were used to evaluate the resulting code. This is one completed run per configuration.
+
+| Reviewer + implementer | Elapsed | Hidden cases | Mutations detected | Claude cost | Claude input / cached / output | Codex input / cached / output |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Codex + Claude** | 27.8 min | 27/28 | 36/40 | $2.45 | 3.497M / 3.112M / 66k | 2.432M / 1.769M / 42k |
+| **Claude + Claude** | 8.7 min | 27/28 | 35/40 | $2.18 | 2.292M / 1.954M / 61k | — |
+| **Claude + Strata** | 56.1 min | 27/28 | 35/40 | $1.98 | 1.274M / 0.972M / 65k | — |
+
+Input counts include cached tokens. The dollar column is measured **Claude usage**. Codex cost was unmeasured. Strata used a local RTX 3060, and hardware and electricity were outside the cost figures. A dash indicates an unavailable or inapplicable measurement.
+
+### Smaller tasks across repeat runs
+
+A broader set covered the log-processing fixture and a counting task. The two tasks had 28 and 40 hidden cases, respectively. Time and cost columns summarize completed runs. Hidden and mutation test results use the completed runs for which that result was recorded.
+
+| Reviewer + implementer | Runs completed / attempted | Median elapsed | Median recorded hidden pass rate | Median mutations detected | Median Claude cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Codex + Claude | 7/9 | 29.5 min | 100% | 36/40 | $2.69 |
+| Claude + Claude | 12/13 | 8.3 min | 100% | 36/40 | $2.21 |
+| Claude + Strata | 15/18 | 63.9 min | 100% | 35/40 | $2.29 |
+
+The project and harness changed during this series. The completion counts describe these trials. An attempt could stop at a workflow or environment limit, so the percentages do not isolate model reliability.
+
+### Application task and token speed
+
+The three configurations also ran a Whisper/Vulkan integration task in DEUS. It exercised a longer change with several implementation and review cycles.
+
+| Reviewer + implementer | Completed / attempted | Recorded wall time on completed runs | Measured Claude cost on completed runs |
+| --- | ---: | ---: | ---: |
+| Codex + Claude | 1/3 | 5.8 h | $37.07 |
+| Claude + Claude | 3/3 | 5.3 and 7.2 h, one duration unavailable | $25.84–$26.50 |
+| Claude + Strata | 3/5 | 3.0–5.1 h | $1.51–$6.19 |
+
+Elapsed time includes pauses and waits. The dollar figures include only the Claude calls captured by the run accounting. They are partial costs for the task.
+
+A **separate local runtime test** on October 9, 2026 measured Strata's output generation. The median was **12 output tokens/s** with RAM under pressure, **33 tokens/s** with RAM available and **34 tokens/s** with RAM available and the prompt cache enabled. Median time per turn in those three conditions was **25.2 s**, **10.2 s** and **9.0 s**. Claude and Codex usage counters in the three-way comparison give token totals. Their model-only generation rates were unavailable.
+
+The result is a record of observed trade-offs. On the shared fixture, all three configurations passed 27 of 28 hidden cases. The recorded runtime ranged from 8.7 to 56.1 minutes. The repeat trials, local measurements and longer integration task each illuminate a different part of that range.
 
 ## Workspace
 
